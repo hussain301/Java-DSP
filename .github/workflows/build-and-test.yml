@@ -18,15 +18,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-latest          # Linux x64
             java: 25
-            javafx-platform: linux
-          - os: macos-latest
+          - os: ubuntu-24.04-arm       # Linux arm64
             java: 25
-            javafx-platform: mac-aarch64
-          - os: windows-latest
+          - os: macos-latest           # macOS arm64
             java: 25
-            javafx-platform: win
+          - os: macos-15-intel         # macOS x64
+            java: 25
+          - os: windows-latest         # Windows x64
+            java: 25
+          # windows-11-arm omitted: OpenJFX has no Windows arm64 classifier yet (JDK-8351905)
+          # The pom profiles auto-select the JavaFX classifier from os.name/os.arch.
 
     steps:
     - name: Checkout code
@@ -41,7 +44,7 @@ jobs:
 
     - name: Build, test, and verify with Maven
       shell: bash
-      run: mvn --batch-mode verify -Djava.awt.headless=true -Djavafx.platform=${{ matrix.javafx-platform }}
+      run: mvn --batch-mode verify -Djava.awt.headless=true
 
     - name: Upload test results
       if: always()
