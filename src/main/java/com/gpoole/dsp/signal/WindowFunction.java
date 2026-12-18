@@ -22,6 +22,9 @@ public enum WindowFunction {
     HAMMING {
         @Override
         protected double coefficient(int i, int n) {
+            if (n == 1) {
+                return 1.0;
+            }
             return 0.54 - 0.46 * Math.cos(2.0 * Math.PI * i / (n - 1));
         }
     };
