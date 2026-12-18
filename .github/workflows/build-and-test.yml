@@ -22,9 +22,9 @@ jobs:
             java: 25
           - os: ubuntu-24.04-arm       # Linux arm64
             java: 25
-          - os: macos-latest           # macOS arm64
+          - os: macos-26               # macOS 26 arm64
             java: 25
-          - os: macos-15-intel         # macOS x64
+          - os: macos-26-intel         # macOS 26 x64
             java: 25
           - os: windows-latest         # Windows x64
             java: 25
