@@ -18,15 +18,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-latest          # Linux x64
             java: 25
             javafx-platform: linux
-          - os: macos-latest
+          - os: ubuntu-24.04-arm       # Linux arm64
+            java: 25
+            javafx-platform: linux-aarch64
+          - os: macos-latest           # macOS arm64
             java: 25
             javafx-platform: mac-aarch64
-          - os: windows-latest
+          - os: macos-15-intel         # macOS x64
+            java: 25
+            javafx-platform: mac
+          - os: windows-latest         # Windows x64
             java: 25
             javafx-platform: win
+          # windows-11-arm omitted: OpenJFX has no Windows arm64 classifier yet (JDK-8351905)
 
     steps:
     - name: Checkout code
